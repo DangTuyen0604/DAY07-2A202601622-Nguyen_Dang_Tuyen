@@ -1,10 +1,13 @@
 # Báo Cáo Nhóm — Lab 7: Embedding & Vector Store
 
-**Nhóm:** K4 — Nguyễn Kim Quý, Nguyễn Đăng Tuyên
+**Nhóm:** F2 — Lớp K4
 
 **Thành viên:**
 1. Nguyễn Kim Quý (2A202601456)
-2. Nguyễn Đăng Tuyên (2A202601622)
+2. Nguyễn Vũ Việt Anh (2A202601742)
+3. Nguyễn Minh Đạt (2A202601810)
+4. Nguyễn Đăng Tuyên (2A202601622)
+5. Nguyễn Văn Quân (2A202601544)
 
 **Ngày:** 2026-08-03
 
@@ -36,15 +39,15 @@ Số ký tự được tính từ phần thân sau khi `ingest.py` loại YAML f
 
 | # | Tên tài liệu | Nguồn | Ngày lấy / Phiên bản | Số ký tự | Metadata chính |
 |---|---|---|---|---:|---|
-| 1 | Chính sách trả hàng và hoàn tiền (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77251) | 2026-08-03 / 2026-03-11 | 19.419 | `customer_role=both`, `category=returns` |
+| 1 | Chính sách trả hàng và hoàn tiền (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77251) | 2026-08-03 / 2026-03-11 | 19.417 | `customer_role=both`, `category=returns` |
 | 2 | Quy định về đăng bán sản phẩm trên Shopee | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77246-QUY-%C4%90%E1%BB%8ANH-V%E1%BB%80-%C4%90%C4%82NG-B%C3%81N-S%E1%BA%A2N-PH%E1%BA%A8M-TR%C3%8AN-SHOPEE) | 2026-08-03 / 2024-08-21 | 21.315 | `customer_role=seller`, `category=listing` |
 | 3 | Chính sách cấm và hạn chế sản phẩm (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77247) | 2026-08-03 / 2025-05-05 | 12.665 | `customer_role=seller`, `category=listing` |
-| 4 | Chính sách bảo mật (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77244) | 2026-08-03 / 2026-06-11 | 42.943 | `customer_role=both`, `category=privacy` |
-| 5 | Chính sách bảo mật thông tin cá nhân (Tiki) | [Tiki](https://tiki.vn/thong-tin/privacy-policy) | 2026-08-03 / 2022-11-11 | 9.274 | `customer_role=both`, `category=privacy` |
-| 6 | Các phương thức thanh toán được hỗ trợ (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/79198) | 2026-08-03 / `not-stated` | 5.758 | `customer_role=buyer`, `category=payment` |
-| 7 | Chính sách vận chuyển (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77250) | 2026-08-03 / 2026-03-25 | 24.372 | `customer_role=both`, `category=shipping` |
+| 4 | Chính sách bảo mật (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77244) | 2026-08-03 / 2026-06-11 | 42.942 | `customer_role=both`, `category=privacy` |
+| 5 | Chính sách bảo mật thông tin cá nhân (Tiki) | [Tiki](https://tiki.vn/thong-tin/privacy-policy) | 2026-08-03 / 2022-11-11 | 9.272 | `customer_role=both`, `category=privacy` |
+| 6 | Các phương thức thanh toán được hỗ trợ (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/79198) | 2026-08-03 / `not-stated` | 5.755 | `customer_role=buyer`, `category=payment` |
+| 7 | Chính sách vận chuyển (Shopee) | [Shopee Help Center](https://help.shopee.vn/portal/4/article/77250) | 2026-08-03 / 2026-03-25 | 24.369 | `customer_role=both`, `category=shipping` |
 
-Tổng corpus: **7 tài liệu, 135.746 ký tự**.
+Tổng corpus: **7 tài liệu, 135.735 ký tự**.
 
 **Data governance:**
 
@@ -89,6 +92,12 @@ không tính YAML front matter, với `chunk_size=500`.
 
 ### Chiến lược của từng thành viên
 
+Phần so sánh dưới đây chỉ ghi nhận các strategy có output tái lập trong
+`report/strategy_comparison.json`: Nguyễn Kim Quý, Nguyễn Đăng Tuyên và hai
+baseline dùng chung. Kết quả của thành viên khác chỉ được bổ sung sau khi chạy
+đúng cùng corpus, 5 query, metadata filter và LocalEmbedder; không dùng số liệu
+“gợi ý” hoặc kết quả từ corpus rút gọn.
+
 **Thành viên 1 — Nguyễn Kim Quý: `HeadingChunker` (custom)**
 
 - Nhận diện cả heading Markdown và tiêu đề điều/khoản như `A.`, `3.2.`, `4.5.`.
@@ -101,7 +110,7 @@ không tính YAML front matter, với `chunk_size=500`.
 chunker = HeadingChunker(min_chunk_chars=60, max_chunk_chars=1200)
 ```
 
-**Thành viên 2 — Nguyễn Đăng Tuyên: `RecursiveChunker`**
+**Thành viên 4 — Nguyễn Đăng Tuyên: `RecursiveChunker`**
 
 - Dùng `chunk_size=500` và thứ tự separator mặc định
   `"\n\n" → "\n" → ". " → " " → hard split`.

@@ -1,14 +1,14 @@
-# Kịch bản thuyết trình Lab 7 — Nhóm K4
+# Kịch bản thuyết trình Lab 7 — Nhóm F2, lớp K4
 
 ## Slide 1 — Mở đầu (15 giây)
 
-Chào thầy/cô và các bạn. Nhóm K4 trình bày hệ thống RAG tra cứu chính sách
+Chào thầy/cô và các bạn. Nhóm F2 trình bày hệ thống RAG tra cứu chính sách
 thương mại điện tử, tập trung vào ảnh hưởng của chunking strategy và metadata
 filter tới chất lượng retrieval.
 
 ## Slide 2 — Phạm vi dữ liệu (35–45 giây)
 
-Corpus gồm 7 tài liệu công khai, tổng cộng 135.746 ký tự, lấy từ Shopee Help
+Corpus gồm 7 tài liệu công khai, tổng cộng 135.735 ký tự, lấy từ Shopee Help
 Center và trang chính sách của Tiki. Nội dung bao phủ năm nhóm: trả hàng, đăng
 bán, thanh toán, vận chuyển và quyền riêng tư. Tất cả tài liệu đều có URL nguồn,
 ngày lấy và phiên bản; corpus không chứa dữ liệu riêng tư.

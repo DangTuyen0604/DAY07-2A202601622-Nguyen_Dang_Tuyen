@@ -223,15 +223,15 @@ def make_deck(content):
         slide, content["deck"]["group"], 62, 260, 180, 34, 18, C["cyan"], True
     )
     add_text(
-        slide, content["deck"]["members"], 62, 305, 610, 32, 18, C["white"]
+        slide, content["deck"]["members"], 62, 305, 680, 58, 14.5, C["white"]
     )
-    add_box(slide, 62, 365, 450, 44, C["navy2"])
+    add_box(slide, 62, 385, 500, 44, C["navy2"])
     add_text(
         slide,
         content["deck"]["member_note"],
         77,
-        376,
-        420,
+        396,
+        470,
         22,
         11,
         (203, 213, 225),
