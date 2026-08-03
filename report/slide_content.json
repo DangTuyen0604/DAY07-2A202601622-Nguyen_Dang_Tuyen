@@ -1,0 +1,140 @@
+{
+  "deck": {
+    "title": "LAB 7 — EMBEDDING & VECTOR STORE",
+    "subtitle": "RAG tra cứu chính sách thương mại điện tử",
+    "group": "Nhóm K4",
+    "members": "Nguyễn Kim Quý · Nguyễn Đăng Tuyên",
+    "member_note": "Benchmark chung: LocalEmbedder · top-3",
+    "footer": "K4 · Lab 7 · 2026-08-03"
+  },
+  "scope": {
+    "title": "01  Phạm vi dữ liệu",
+    "subtitle": "Corpus công khai, có nguồn và phiên bản rõ ràng",
+    "metrics": [
+      ["07", "tài liệu"],
+      ["135.746", "ký tự"],
+      ["02", "nền tảng"],
+      ["05", "nhóm chính sách"]
+    ],
+    "sources_title": "Nguồn chính thức",
+    "sources": [
+      "Shopee Help Center: trả hàng, đăng bán, sản phẩm cấm",
+      "Shopee Help Center: thanh toán, vận chuyển, bảo mật",
+      "Tiki: chính sách bảo mật thông tin cá nhân",
+      "Thu thập ngày 2026-08-03; không chứa dữ liệu riêng tư"
+    ],
+    "categories_title": "Phạm vi nghiệp vụ",
+    "categories": ["Returns", "Listing", "Payment", "Shipping", "Privacy"]
+  },
+  "metadata": {
+    "title": "02  Metadata schema & pipeline",
+    "subtitle": "Metadata được trải xuống mọi chunk để lọc và truy vết",
+    "headers": ["Trường", "Ví dụ", "Tác dụng"],
+    "rows": [
+      ["doc_id", "shopee-shipping", "Truy vết tài liệu gốc"],
+      ["customer_role", "buyer / seller / both", "Lọc đúng đối tượng"],
+      ["category", "payment / privacy", "Thu hẹp theo chủ đề"],
+      ["platform", "shopee / tiki", "Không trộn hai sàn"],
+      ["source/version", "URL + ngày", "Kiểm chứng provenance"]
+    ],
+    "flow": ["Query", "Metadata filter", "Embedding search", "Top-3 chunks", "Agent"]
+  },
+  "quy": {
+    "title": "03  Strategy 1 — Nguyễn Kim Quý",
+    "strategy": "HeadingChunker · custom",
+    "tree_title": "Cấu trúc section",
+    "bullets": [
+      "Nhận diện heading Markdown và điều/khoản: A., 3.2., 4.5.",
+      "Gộp section quá ngắn để tránh chunk trơ.",
+      "Section trên 1.200 ký tự được recursive split.",
+      "Gắn lại heading vào từng mảnh con để giữ ngữ cảnh."
+    ],
+    "tree": ["# Chính sách", "3. Điều kiện", "3.2. Thời hạn", "8. Google Pay"],
+    "code": "HeadingChunker(min_chunk_chars=60, max_chunk_chars=1200)",
+    "metrics": ["225 chunks", "TB 611,3 ký tự", "4/5 hit top-3"]
+  },
+  "tuyen": {
+    "title": "04  Strategy 2 — Nguyễn Đăng Tuyên",
+    "strategy": "RecursiveChunker · chunk_size=500",
+    "steps": ["Đoạn trống", "Dòng mới", "Kết thúc câu", "Khoảng trắng", "Hard split"],
+    "reason": "Phù hợp tài liệu có cấu trúc không đồng nhất; không phụ thuộc hoàn toàn vào heading.",
+    "metrics": [
+      ["386", "chunks"],
+      ["349,3", "ký tự trung bình"],
+      ["4/5", "query hit top-3"]
+    ],
+    "strength": "Giữ ranh giới tự nhiên, tái dùng tốt khi đổi domain.",
+    "limit": "Chưa có overlap; chunk con có thể mất heading của section.",
+    "strength_label": "ĐIỂM MẠNH",
+    "limit_label": "HẠN CHẾ"
+  },
+  "comparison": {
+    "title": "05  So sánh strategy",
+    "subtitle": "Cùng corpus · cùng 5 query · cùng LocalEmbedder · top-3",
+    "headers": ["Strategy", "Chunks", "TB ký tự", "Hit", "Query hit", "Nhận xét"],
+    "rows": [
+      ["Fixed 500/50", "306", "492,5", "4/5", "Q1,3,4,5", "Overlap tốt; Q1/Q3 rank 2"],
+      ["Sentence ×3", "324", "415,7", "2/5", "Q1,4", "Giữ câu; độ dài không đều"],
+      ["Heading 60/1200", "225", "611,3", "4/5", "Q1,3,4,5", "Ít chunk; Q3 rank 3"],
+      ["Recursive 500", "386", "349,3", "4/5", "Q1,3,4,5", "Ba hit rank 1; chưa overlap"]
+    ],
+    "warning": "Không có strategy thắng tuyệt đối: Heading tiết kiệm chunk; Recursive có ranking tốt hơn ở Q3."
+  },
+  "filter": {
+    "title": "06  A/B metadata filter",
+    "query": "Query: Shopee cấm người bán đăng bán những loại vũ khí nào?",
+    "before_title": "A — Không filter",
+    "before_count": "386 ứng viên",
+    "before_items": ["prohibited::0", "shipping::4", "prohibited::27"],
+    "after_title": "B — customer_role=seller",
+    "after_count": "82 ứng viên",
+    "after_items": ["prohibited::0", "prohibited::27", "listing::48"],
+    "finding": "Filter loại nhiễu sai vai trò và đổi toàn bộ top-3, nhưng chưa bảo đảm lấy đúng section vũ khí.",
+    "recall": "Đánh đổi recall: lọc buyer bằng equality sẽ loại cả tài liệu role=both dù tài liệu đó áp dụng cho người mua."
+  },
+  "failure": {
+    "title": "07  Failure case — đúng tài liệu, sai section",
+    "query": "Shopee cấm người bán đăng bán những loại vũ khí nào?",
+    "wrong_title": "TOP-1 CỦA RECURSIVE",
+    "wrong_doc": "shopee-prohibited-products::0",
+    "wrong_entity": "PHẠM VI ÁP DỤNG",
+    "wrong_value": "Không có danh sách vũ khí",
+    "wrong_score": "score 0,6197",
+    "gold_title": "GOLD CHUNK",
+    "gold_doc": "shopee-prohibited-products::7",
+    "gold_entity": "MỤC 4.5 — VŨ KHÍ",
+    "gold_value": "Súng · dao · cung nỏ · hơi cay…",
+    "lesson": "Đúng doc_id chưa đủ. Agent chỉ grounded khi top-k chứa đúng chunk có bằng chứng.",
+    "fixes": ["Gắn heading mục 4.5", "Query expansion", "Hybrid BM25 + vector", "Rerank theo thực thể"]
+  },
+  "demo": {
+    "title": "08  Demo live — Chatbot có nguồn",
+    "subtitle": "Mở sẵn terminal tại thư mục repo",
+    "terminal_title": "PowerShell — chat.py",
+    "prompt": "→ nhập số 4: Query Google Pay",
+    "command": "$env:PYTHONUTF8=\"1\"\n$env:EMBEDDING_PROVIDER=\"local\"\n$env:CHAT_STRATEGY=\"recursive\"\n.\\.venv\\Scripts\\python.exe chat.py",
+    "sample_user": "Bạn: 4",
+    "sample_answer": "Chatbot: Google Pay áp dụng cho đơn hàng từ 10.000 đến 120.000.000 VNĐ.",
+    "sample_source": "[1] shopee-payment-methods::9 · evidence=YES",
+    "check_title": "Luồng demo tương tác",
+    "checks": [
+      "Nhập số 4 hoặc câu hỏi Google Pay",
+      "Chatbot trả lời bằng context đã retrieve",
+      "Hiển thị filter, top-3, score và chunk_index",
+      "Mỗi nguồn có cờ evidence=YES/NO",
+      "Terminal khác mở sẵn: .\\.venv\\Scripts\\python.exe bench.py"
+    ],
+    "note": "Chat không bịa đáp án: thiếu answer marker trong top-3 thì trả lời “chưa đủ bằng chứng”."
+  },
+  "qa": {
+    "title": "09  Kết luận & Q/A",
+    "subtitle": "Ba câu hỏi cần trả lời được khi bảo vệ",
+    "cards": [
+      ["Tái dùng khi đổi domain?", "RecursiveChunker tổng quát hơn. HeadingChunker tốt khi nguồn có cấu trúc rõ."],
+      ["Filter giảm nhiễu ở đâu?", "Query vũ khí: giảm 386 xuống 82 ứng viên và loại kết quả sai vai trò."],
+      ["Đánh đổi recall?", "Equality filter có thể loại nhầm role=both hoặc metadata gắn chưa chính xác."]
+    ],
+    "takeaway": "Hướng tiếp theo: Heading-aware Recursive + overlap nhỏ + LocalEmbedder đa ngữ.",
+    "closing": "Chunk đúng chủ đề chưa chắc chứa đáp án — hãy chấm bằng chứng ở mức chunk."
+  }
+}

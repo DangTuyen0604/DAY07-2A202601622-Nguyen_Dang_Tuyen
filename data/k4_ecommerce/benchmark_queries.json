@@ -1,0 +1,75 @@
+{
+  "similarity_pairs": [
+    {
+      "sentence_a": "Người mua được trả hàng trong vòng 15 ngày.",
+      "sentence_b": "Khách hàng có thời hạn 15 ngày để yêu cầu hoàn trả.",
+      "prediction": "cao"
+    },
+    {
+      "sentence_a": "Người bán không được đăng sản phẩm bị cấm.",
+      "sentence_b": "Sản phẩm vi phạm có thể bị Shopee xóa.",
+      "prediction": "cao"
+    },
+    {
+      "sentence_a": "Tiki lưu trữ thông tin cá nhân của khách hàng.",
+      "sentence_b": "Tiki bảo vệ dữ liệu người dùng trên máy chủ.",
+      "prediction": "cao"
+    },
+    {
+      "sentence_a": "Shopee hỗ trợ thanh toán khi nhận hàng.",
+      "sentence_b": "Người mua có thể chọn phương thức COD.",
+      "prediction": "cao"
+    },
+    {
+      "sentence_a": "Bao bì hư hỏng thì người mua nên từ chối nhận hàng.",
+      "sentence_b": "Cách nấu món phở bò truyền thống.",
+      "prediction": "thấp"
+    }
+  ],
+  "queries": [
+    {
+      "question": "Người mua có bao nhiêu ngày để yêu cầu trả hàng/hoàn tiền kể từ khi giao hàng thành công?",
+      "gold_answer": "15 ngày; riêng thực phẩm tươi sống và đông lạnh là 24 giờ kể từ khi đơn hàng được cập nhật giao thành công.",
+      "metadata_filter": null,
+      "expected_doc_id": "shopee-returns-refunds",
+      "answer_marker": "15 (mười lăm) ngày"
+    },
+    {
+      "question": "Shopee cấm người bán đăng bán những loại vũ khí nào?",
+      "gold_answer": "Súng và sản phẩm giống súng; kiếm, mác, lê, dao găm, cung nỏ; hơi cay và các bình xịt tương tự; dùi cui; tay đấm; linh kiện, phụ kiện súng; dao và các sản phẩm có lưỡi dao thuộc phạm vi chính sách.",
+      "metadata_filter": {
+        "customer_role": "seller"
+      },
+      "expected_doc_id": "shopee-prohibited-products",
+      "answer_marker": "Súng, vũ khí và các sản phẩm có hình dạng giống vũ khí",
+      "filter_rationale": "Câu hỏi hỏi quy định áp dụng cho người bán. Bộ lọc customer_role=seller loại tài liệu dành riêng cho người mua nhưng vẫn giữ cả hai tài liệu listing của người bán để kiểm tra ranking ở mức chunk."
+    },
+    {
+      "question": "Nếu hàng bị hư hại trong quá trình chuyển hoàn thành công, người bán có bao nhiêu ngày để khiếu nại?",
+      "gold_answer": "03 ngày kể từ khi đơn hàng được cập nhật trạng thái chuyển hoàn thành công; trường hợp hàng thất lạc là 07 ngày.",
+      "metadata_filter": null,
+      "expected_doc_id": "shopee-shipping",
+      "answer_marker": "trong vòng 03 ngày"
+    },
+    {
+      "question": "Giới hạn giá trị đơn hàng khi thanh toán bằng Google Pay trên Shopee là bao nhiêu?",
+      "gold_answer": "Từ 10.000 VNĐ đến 120.000.000 VNĐ, tính theo giá trị thanh toán cuối cùng đã gồm phí vận chuyển và các chi phí phát sinh khác nếu có.",
+      "metadata_filter": {
+        "customer_role": "buyer",
+        "category": "payment"
+      },
+      "expected_doc_id": "shopee-payment-methods",
+      "answer_marker": "10.000 VNĐ đến 120.000.000 VNĐ"
+    },
+    {
+      "question": "Người dùng có thể gửi khiếu nại hoặc yêu cầu về quyền riêng tư dữ liệu cá nhân tới đâu trên Shopee?",
+      "gold_answer": "Gửi email cho Chuyên viên/Bộ phận Bảo vệ Dữ liệu Cá nhân của Shopee tại dpo.vn@shopee.com hoặc sử dụng liên kết được cung cấp trong chính sách.",
+      "metadata_filter": {
+        "platform": "shopee",
+        "category": "privacy"
+      },
+      "expected_doc_id": "shopee-privacy",
+      "answer_marker": "dpo.vn@shopee.com"
+    }
+  ]
+}

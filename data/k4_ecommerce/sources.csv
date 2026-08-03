@@ -1,3 +1,8 @@
 doc_id,file_path,title,source_url,retrieved_at,document_version,license_or_permission
-k4-returns-policy,data/k4_ecommerce/returns-policy.md,Chính sách đổi trả,https://example.com/chinh-sach/doi-tra,2026-08-02,2026.1,example-template-replace-me
-k4-seller-listing,data/k4_ecommerce/seller-listing.md,Quy định đăng bán,https://example.com/nguoi-ban/dang-ban,2026-08-02,2026.1,example-template-replace-me
+shopee-listing-rules,data/k4_ecommerce/shopee-listing-rules.md,Quy định về đăng bán sản phẩm trên Shopee,https://help.shopee.vn/portal/4/article/77246-QUY-%C4%90%E1%BB%8ANH-V%E1%BB%80-%C4%90%C4%82NG-B%C3%81N-S%E1%BA%A2N-PH%E1%BA%A8M-TR%C3%8AN-SHOPEE,2026-08-03,2024-08-21,public-source
+shopee-payment-methods,data/k4_ecommerce/shopee-payment-methods.md,Các phương thức thanh toán được hỗ trợ (Shopee),https://help.shopee.vn/portal/4/article/79198-%5BTh%C3%A0nh-vi%C3%AAn-m%E1%BB%9Bi%5D-Shopee-hi%E1%BB%87n-%C4%91ang-c%C3%B3-nh%E1%BB%AFng-ph%C6%B0%C6%A1ng-th%E1%BB%A9c-thanh-to%C3%A1n-n%C3%A0o,2026-08-03,not-stated,public-source
+shopee-privacy,data/k4_ecommerce/shopee-privacy.md,Chính sách bảo mật (Shopee),https://help.shopee.vn/portal/4/article/77244,2026-08-03,2026-06-11,public-source
+shopee-prohibited-products,data/k4_ecommerce/shopee-prohibited-products.md,Chính sách cấm và hạn chế sản phẩm (Shopee),https://help.shopee.vn/portal/4/article/77247,2026-08-03,2025-05-05,public-source
+shopee-returns-refunds,data/k4_ecommerce/shopee-returns-refunds.md,Chính sách trả hàng và hoàn tiền (Shopee),https://help.shopee.vn/portal/4/article/77251,2026-08-03,2026-03-11,public-source
+shopee-shipping,data/k4_ecommerce/shopee-shipping.md,Chính sách vận chuyển (Shopee),https://help.shopee.vn/portal/4/article/77250-CH%C3%8DNH-S%C3%81CH-V%E1%BA%ACN-CHUY%E1%BB%82N-SHOPEE,2026-08-03,2026-03-25,public-source
+tiki-privacy,data/k4_ecommerce/tiki-privacy.md,Chính sách bảo mật thông tin cá nhân (Tiki),https://tiki.vn/thong-tin/privacy-policy,2026-08-03,2022-11-11,public-source

@@ -1,0 +1,329 @@
+{
+  "strategy": "RecursiveChunker(chunk_size=500, separators=['\\n\\n', '\\n', '. ', ' ', ''])",
+  "embedding_backend": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "corpus": "data\\k4_ecommerce",
+  "document_count": 7,
+  "chunk_count": 386,
+  "average_chunk_length": 349.28756476683935,
+  "agent_mode": "extractive_demo_not_scored_as_correct",
+  "queries": [
+    {
+      "query_number": 1,
+      "question": "Người mua có bao nhiêu ngày để yêu cầu trả hàng/hoàn tiền kể từ khi giao hàng thành công?",
+      "metadata_filter": null,
+      "gold_answer": "15 ngày; riêng thực phẩm tươi sống và đông lạnh là 24 giờ kể từ khi đơn hàng được cập nhật giao thành công.",
+      "expected_doc_id": "shopee-returns-refunds",
+      "expected_chunk_indexes": [
+        8
+      ],
+      "answer_marker": "15 (mười lăm) ngày",
+      "candidate_count": 386,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.8083504240682406,
+          "doc_id": "shopee-returns-refunds",
+          "chunk_index": 8,
+          "relevant": true,
+          "preview": "3.2. Người Mua có thể gửi yêu cầu trả hàng/hoàn tiền trong vòng 15 (mười lăm) ngày kể từ lúc đơn hàng được cập nhật giao hàng thành công. Riêng đối với các Sản Phẩm là thực phẩm tươi sống và đông lạnh, Người Mua cần gửi yêu cầu trả..."
+        },
+        {
+          "rank": 2,
+          "score": 0.7151250978228307,
+          "doc_id": "shopee-returns-refunds",
+          "chunk_index": 39,
+          "relevant": false,
+          "preview": "Theo hình thức “Tự sắp xếp”: Người Mua cần thanh toán trước chi phí vận chuyển cho việc trả hàng. Shopee sẽ hoàn lại số tiền bằng với chi phí vận chuyển mà Người Mua đã thanh toán cho đơn vị vận chuyển thông qua “Số Dư Tài Khoản Shopee”..."
+        },
+        {
+          "rank": 3,
+          "score": 0.6919627777104415,
+          "doc_id": "shopee-listing-rules",
+          "chunk_index": 43,
+          "relevant": false,
+          "preview": "a. Người Bán chỉ được phép bán các loại hàng hóa mà khi giao đi phải còn ít nhất 30% thời hạn sử dụng và còn ít nhất 30 ngày, tính từ thời điểm hiện tại đến ngày hết hạn."
+        }
+      ],
+      "chunk_level_hit": true,
+      "relevant_ranks": [
+        1
+      ],
+      "agent_answer": "[Extractive demo; replace with the group's LLM for CP6] [Context 1] 3.2. Người Mua có thể gửi yêu cầu trả hàng/hoàn tiền trong vòng 15 (mười lăm) ngày kể từ lúc đơn hàng được cập nhật giao hàng thành công. Riêng đối với các Sản Phẩm là thực phẩm tươi sống và đông lạnh, Người Mua cần gửi yêu cầu trả hàng/hoàn tiền trong vòng 24 giờ kể từ lúc đơn hàng được cập nhật giao...",
+      "agent_correct": null,
+      "provisional_points": 1,
+      "rubric_note": "A real LLM answer has not been manually graded; the extractive demo cannot receive the second point."
+    },
+    {
+      "query_number": 2,
+      "question": "Shopee cấm người bán đăng bán những loại vũ khí nào?",
+      "metadata_filter": {
+        "customer_role": "seller"
+      },
+      "gold_answer": "Súng và sản phẩm giống súng; kiếm, mác, lê, dao găm, cung nỏ; hơi cay và các bình xịt tương tự; dùi cui; tay đấm; linh kiện, phụ kiện súng; dao và các sản phẩm có lưỡi dao thuộc phạm vi chính sách.",
+      "expected_doc_id": "shopee-prohibited-products",
+      "expected_chunk_indexes": [
+        7
+      ],
+      "answer_marker": "Súng, vũ khí và các sản phẩm có hình dạng giống vũ khí",
+      "candidate_count": 82,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.6197397999414622,
+          "doc_id": "shopee-prohibited-products",
+          "chunk_index": 0,
+          "relevant": false,
+          "preview": "# Chính sách cấm và hạn chế sản phẩm (Shopee) 1. ĐỐI TƯỢNG ÁP DỤNG Chính sách này áp dụng đối với tất cả Người Bán trên Sàn TMĐT Shopee (“Sàn Shopee”). 2. PHẠM VI ÁP DỤNG"
+        },
+        {
+          "rank": 2,
+          "score": 0.5864863245023767,
+          "doc_id": "shopee-prohibited-products",
+          "chunk_index": 27,
+          "relevant": false,
+          "preview": "b. Bị bất kỳ cơ quan có thẩm quyền nào đánh giá là có nguy cơ về sức khỏe hoặc không đạt các chỉ tiêu về an toàn. Để hiểu rõ hơn về các mặt hàng bị cấm theo quy định tại Mục này, Người Bán vui lòng tham khảo thêm TẠI ĐÂY. 4.25 Các loại..."
+        },
+        {
+          "rank": 3,
+          "score": 0.5832651364598224,
+          "doc_id": "shopee-listing-rules",
+          "chunk_index": 48,
+          "relevant": false,
+          "preview": "Người Bán vi phạm một trong các quy định trên trong quá trình đăng bán sản phẩm, tùy theo mức độ vi phạm, Shopee sẽ tiến hành một số biện pháp xử lý phù hợp bao gồm nhưng không giới hạn (i) xóa/khóa/tạm ẩn hiển thị sản phẩm; (ii) giới..."
+        }
+      ],
+      "chunk_level_hit": false,
+      "relevant_ranks": [],
+      "agent_answer": "[Extractive demo; replace with the group's LLM for CP6] [Context 1] # Chính sách cấm và hạn chế sản phẩm (Shopee) 1. ĐỐI TƯỢNG ÁP DỤNG Chính sách này áp dụng đối với tất cả Người Bán trên Sàn TMĐT Shopee (“Sàn Shopee”). 2. PHẠM VI ÁP DỤNG [Context 2] b. Bị bất kỳ cơ quan có thẩm quyền nào đánh giá là có nguy cơ về sức khỏe hoặc không đạt các chỉ tiêu về an toàn. Để hiểu...",
+      "agent_correct": null,
+      "provisional_points": 0,
+      "rubric_note": "A real LLM answer has not been manually graded; the extractive demo cannot receive the second point."
+    },
+    {
+      "query_number": 3,
+      "question": "Nếu hàng bị hư hại trong quá trình chuyển hoàn thành công, người bán có bao nhiêu ngày để khiếu nại?",
+      "metadata_filter": null,
+      "gold_answer": "03 ngày kể từ khi đơn hàng được cập nhật trạng thái chuyển hoàn thành công; trường hợp hàng thất lạc là 07 ngày.",
+      "expected_doc_id": "shopee-shipping",
+      "expected_chunk_indexes": [
+        36
+      ],
+      "answer_marker": "trong vòng 03 ngày",
+      "candidate_count": 386,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.7174921963315052,
+          "doc_id": "shopee-shipping",
+          "chunk_index": 36,
+          "relevant": true,
+          "preview": "b. Khiếu nại vận chuyển với đơn Giao không thành công (dành cho Người Bán): i. Đơn được cập nhật trạng thái chuyển hoàn thành công: - Hàng bị thất lạc khi hoàn trả: trong vòng 07 ngày sau khi đơn hàng được cập nhật trạng thái chuyển hoàn..."
+        },
+        {
+          "rank": 2,
+          "score": 0.6893719715492429,
+          "doc_id": "shopee-shipping",
+          "chunk_index": 37,
+          "relevant": false,
+          "preview": "ii. Đơn được cập nhật trạng thái chuyển hoàn không thành công: Đơn sẽ được lưu tại kho của đơn vị vận chuyển và xử lý theo quy định. Nếu quá hạn 30 ngày (riêng đối với kênh Hỏa tốc là 21 ngày) mà Người Bán không liên hệ với Shopee để xử..."
+        },
+        {
+          "rank": 3,
+          "score": 0.6890957373972364,
+          "doc_id": "shopee-returns-refunds",
+          "chunk_index": 30,
+          "relevant": false,
+          "preview": "Người Bán cần gửi phản hồi trong vòng 02 ngày lịch (hoặc thời hạn khác được quy định bởi Shopee trong từng thời điểm) kể từ ngày nhận được thông báo của Shopee nếu không đồng ý với quyết định hoàn tiền của Shopee hoặc chưa nhận được Sản..."
+        }
+      ],
+      "chunk_level_hit": true,
+      "relevant_ranks": [
+        1
+      ],
+      "agent_answer": "[Extractive demo; replace with the group's LLM for CP6] [Context 1] b. Khiếu nại vận chuyển với đơn Giao không thành công (dành cho Người Bán): i. Đơn được cập nhật trạng thái chuyển hoàn thành công: - Hàng bị thất lạc khi hoàn trả: trong vòng 07 ngày sau khi đơn hàng được cập nhật trạng thái chuyển hoàn thành công. - Hàng bị hư hại/ không còn nguyên vẹn khi hoàn trả:...",
+      "agent_correct": null,
+      "provisional_points": 1,
+      "rubric_note": "A real LLM answer has not been manually graded; the extractive demo cannot receive the second point."
+    },
+    {
+      "query_number": 4,
+      "question": "Giới hạn giá trị đơn hàng khi thanh toán bằng Google Pay trên Shopee là bao nhiêu?",
+      "metadata_filter": {
+        "customer_role": "buyer",
+        "category": "payment"
+      },
+      "gold_answer": "Từ 10.000 VNĐ đến 120.000.000 VNĐ, tính theo giá trị thanh toán cuối cùng đã gồm phí vận chuyển và các chi phí phát sinh khác nếu có.",
+      "expected_doc_id": "shopee-payment-methods",
+      "expected_chunk_indexes": [
+        9
+      ],
+      "answer_marker": "10.000 VNĐ đến 120.000.000 VNĐ",
+      "candidate_count": 16,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.808049012474394,
+          "doc_id": "shopee-payment-methods",
+          "chunk_index": 9,
+          "relevant": true,
+          "preview": "Google Pay (Google Wallet) là phương thức thanh toán cho đơn hàng mua trên ứng dụng Shopee, được hỗ trợ trên một số thiết bị sử dụng hệ điều hành Android tương thích (xem chi tiết tại đây). Để sử dụng được hình thức thanh toán này khi..."
+        },
+        {
+          "rank": 2,
+          "score": 0.7024555732258292,
+          "doc_id": "shopee-payment-methods",
+          "chunk_index": 10,
+          "relevant": false,
+          "preview": "Để sử dụng phương thức thanh toán này, bạn cần tải về ứng dụng Google Pay (Google Wallet) trên Play Store (Cửa hàng Play), sau đó hoàn tất thiết lập Google Pay bằng cách thêm thẻ ghi nợ hoặc thẻ tín dụng vào ứng dụng. Bạn có thể xem..."
+        },
+        {
+          "rank": 3,
+          "score": 0.619578958836966,
+          "doc_id": "shopee-payment-methods",
+          "chunk_index": 8,
+          "relevant": false,
+          "preview": "Đơn hàng có phương thức vận chuyển “Người bán tự vận chuyển” hoặc “Seller Own Fleet - Vận chuyển quốc tế” Đơn hàng ShopeeFood 8. Google Pay"
+        }
+      ],
+      "chunk_level_hit": true,
+      "relevant_ranks": [
+        1
+      ],
+      "agent_answer": "[Extractive demo; replace with the group's LLM for CP6] [Context 1] Google Pay (Google Wallet) là phương thức thanh toán cho đơn hàng mua trên ứng dụng Shopee, được hỗ trợ trên một số thiết bị sử dụng hệ điều hành Android tương thích (xem chi tiết tại đây). Để sử dụng được hình thức thanh toán này khi mua sắm trên ứng dụng Shopee, đơn hàng phải có giá trị thanh toán cuối...",
+      "agent_correct": null,
+      "provisional_points": 1,
+      "rubric_note": "A real LLM answer has not been manually graded; the extractive demo cannot receive the second point."
+    },
+    {
+      "query_number": 5,
+      "question": "Người dùng có thể gửi khiếu nại hoặc yêu cầu về quyền riêng tư dữ liệu cá nhân tới đâu trên Shopee?",
+      "metadata_filter": {
+        "platform": "shopee",
+        "category": "privacy"
+      },
+      "gold_answer": "Gửi email cho Chuyên viên/Bộ phận Bảo vệ Dữ liệu Cá nhân của Shopee tại dpo.vn@shopee.com hoặc sử dụng liên kết được cung cấp trong chính sách.",
+      "expected_doc_id": "shopee-privacy",
+      "expected_chunk_indexes": [
+        100,
+        120,
+        123,
+        130,
+        133
+      ],
+      "answer_marker": "dpo.vn@shopee.com",
+      "candidate_count": 134,
+      "top3": [
+        {
+          "rank": 1,
+          "score": 0.6916233390464336,
+          "doc_id": "shopee-privacy",
+          "chunk_index": 95,
+          "relevant": false,
+          "preview": "Như được quy định trong Điều khoản dịch vụ của Shopee, Người dùng (bao gồm bất cứ người lao động, đại lý, người đại diện hoặc bất cứ bên nào khác hành động cho Người dùng đó hoặc thay mặt người dùng đó) sở hữu dữ liệu cá nhân của Người..."
+        },
+        {
+          "rank": 2,
+          "score": 0.6797733153753261,
+          "doc_id": "shopee-privacy",
+          "chunk_index": 100,
+          "relevant": true,
+          "preview": "mà họ đang sở hữu, chỉ lưu giữ dữ liệu này chừng nào vẫn còn cần thiết cho các mục đích ở trên và phù hợp với quy định của pháp luật bảo vệ dữ liệu cá nhân, và xóa hoặc hoàn trả các dữ liệu này cho Shopee theo yêu cầu từ Shopee hoặc..."
+        },
+        {
+          "rank": 3,
+          "score": 0.6634058132378692,
+          "doc_id": "shopee-privacy",
+          "chunk_index": 120,
+          "relevant": true,
+          "preview": "13.1.1 Bạn có thể rút lại sự đồng ý cho phép, yêu cầu hạn chế, phản đối trong việc thu thập, xử lý, sử dụng và/hoặc tiết lộ dữ liệu cá nhân của bạn mà chúng tôi đang lưu giữ hoặc kiểm soát bằng cách gửi email cho Chuyên viên Bảo Vệ Dữ..."
+        }
+      ],
+      "chunk_level_hit": true,
+      "relevant_ranks": [
+        2,
+        3
+      ],
+      "agent_answer": "[Extractive demo; replace with the group's LLM for CP6] [Context 1] Như được quy định trong Điều khoản dịch vụ của Shopee, Người dùng (bao gồm bất cứ người lao động, đại lý, người đại diện hoặc bất cứ bên nào khác hành động cho Người dùng đó hoặc thay mặt người dùng đó) sở hữu dữ liệu cá nhân của Người dùng khác thông qua việc sử dụng Dịch vụ (“Bên nhận dữ liệu”) tại đây...",
+      "agent_correct": null,
+      "provisional_points": 1,
+      "rubric_note": "A real LLM answer has not been manually graded; the extractive demo cannot receive the second point."
+    }
+  ],
+  "filter_ab": [
+    {
+      "query_number": 2,
+      "rationale": "Câu hỏi hỏi quy định áp dụng cho người bán. Bộ lọc customer_role=seller loại tài liệu dành riêng cho người mua nhưng vẫn giữ cả hai tài liệu listing của người bán để kiểm tra ranking ở mức chunk.",
+      "without_filter": {
+        "candidate_count": 386,
+        "top3": [
+          {
+            "rank": 1,
+            "score": 0.6197397999414622,
+            "doc_id": "shopee-prohibited-products",
+            "chunk_index": 0,
+            "relevant": false,
+            "preview": "# Chính sách cấm và hạn chế sản phẩm (Shopee) 1. ĐỐI TƯỢNG ÁP DỤNG Chính sách này áp dụng đối với tất cả Người Bán trên Sàn TMĐT Shopee (“Sàn Shopee”). 2. PHẠM VI ÁP DỤNG"
+          },
+          {
+            "rank": 2,
+            "score": 0.593053509297708,
+            "doc_id": "shopee-shipping",
+            "chunk_index": 4,
+            "relevant": false,
+            "preview": "1. Quy định về các loại hàng hóa không hỗ trợ vận chuyển trên Shopee 1.1. Các loại hàng hóa không hỗ trợ vận chuyển trên Sàn Shopee bao gồm nhưng không giới hạn các loại hàng hóa sau: a. Hàng hóa thuộc danh mục cấm/hạn chế trên Sàn..."
+          },
+          {
+            "rank": 3,
+            "score": 0.5864863245023767,
+            "doc_id": "shopee-prohibited-products",
+            "chunk_index": 27,
+            "relevant": false,
+            "preview": "b. Bị bất kỳ cơ quan có thẩm quyền nào đánh giá là có nguy cơ về sức khỏe hoặc không đạt các chỉ tiêu về an toàn. Để hiểu rõ hơn về các mặt hàng bị cấm theo quy định tại Mục này, Người Bán vui lòng tham khảo thêm TẠI ĐÂY. 4.25 Các loại..."
+          }
+        ],
+        "chunk_level_hit": false
+      },
+      "with_filter": {
+        "metadata_filter": {
+          "customer_role": "seller"
+        },
+        "candidate_count": 82,
+        "top3": [
+          {
+            "rank": 1,
+            "score": 0.6197397999414622,
+            "doc_id": "shopee-prohibited-products",
+            "chunk_index": 0,
+            "relevant": false,
+            "preview": "# Chính sách cấm và hạn chế sản phẩm (Shopee) 1. ĐỐI TƯỢNG ÁP DỤNG Chính sách này áp dụng đối với tất cả Người Bán trên Sàn TMĐT Shopee (“Sàn Shopee”). 2. PHẠM VI ÁP DỤNG"
+          },
+          {
+            "rank": 2,
+            "score": 0.5864863245023767,
+            "doc_id": "shopee-prohibited-products",
+            "chunk_index": 27,
+            "relevant": false,
+            "preview": "b. Bị bất kỳ cơ quan có thẩm quyền nào đánh giá là có nguy cơ về sức khỏe hoặc không đạt các chỉ tiêu về an toàn. Để hiểu rõ hơn về các mặt hàng bị cấm theo quy định tại Mục này, Người Bán vui lòng tham khảo thêm TẠI ĐÂY. 4.25 Các loại..."
+          },
+          {
+            "rank": 3,
+            "score": 0.5832651364598224,
+            "doc_id": "shopee-listing-rules",
+            "chunk_index": 48,
+            "relevant": false,
+            "preview": "Người Bán vi phạm một trong các quy định trên trong quá trình đăng bán sản phẩm, tùy theo mức độ vi phạm, Shopee sẽ tiến hành một số biện pháp xử lý phù hợp bao gồm nhưng không giới hạn (i) xóa/khóa/tạm ẩn hiển thị sản phẩm; (ii) giới..."
+          }
+        ],
+        "chunk_level_hit": false
+      },
+      "top3_identical": false
+    }
+  ],
+  "summary": {
+    "chunk_level_hits": 4,
+    "query_count": 5,
+    "provisional_points": 4,
+    "maximum_points": 10,
+    "limitation": null
+  }
+}

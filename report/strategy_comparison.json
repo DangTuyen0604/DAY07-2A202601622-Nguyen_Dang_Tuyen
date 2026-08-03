@@ -1,0 +1,795 @@
+{
+  "embedding_backend": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "corpus": "data\\k4_ecommerce",
+  "query_count": 5,
+  "comparison_scope": "Shared baselines and the two named member strategies. Append only real outputs from the remaining members.",
+  "strategies": [
+    {
+      "label": "Baseline FixedSize",
+      "chunker": "FixedSizeChunker",
+      "parameters": {
+        "chunk_size": 500,
+        "overlap": 50
+      },
+      "chunk_count": 306,
+      "average_chunk_length": 492.47058823529414,
+      "chunk_level_hits": 4,
+      "provisional_points_without_real_llm": 4,
+      "queries": [
+        {
+          "query_number": 1,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            2
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6788395003456168,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 41,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.6647523567182344,
+              "doc_id": "shopee-returns-refunds",
+              "chunk_index": 6,
+              "relevant": true
+            },
+            {
+              "rank": 3,
+              "score": 0.6309361814293631,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 32,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 2,
+          "chunk_level_hit": false,
+          "relevant_ranks": [],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6330982811260245,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 25,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.6110724779067493,
+              "doc_id": "shopee-prohibited-products",
+              "chunk_index": 3,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6073692605463825,
+              "doc_id": "shopee-prohibited-products",
+              "chunk_index": 0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 3,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            2
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7237531096637511,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 32,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.7179963768803357,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 31,
+              "relevant": true
+            },
+            {
+              "rank": 3,
+              "score": 0.675370843417726,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 33,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 4,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7816377645445914,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 8,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.7351887840691683,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 9,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.7190692053081954,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 7,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 5,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7202497230680499,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 70,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.6605531449916285,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 13,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6521026237478217,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 91,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_number": 2,
+          "without_filter_hit": false,
+          "with_filter_hit": false,
+          "top3_identical": false,
+          "without_filter_top3": [
+            [
+              "shopee-listing-rules",
+              25
+            ],
+            [
+              "shopee-shipping",
+              3
+            ],
+            [
+              "shopee-prohibited-products",
+              3
+            ]
+          ],
+          "with_filter_top3": [
+            [
+              "shopee-listing-rules",
+              25
+            ],
+            [
+              "shopee-prohibited-products",
+              3
+            ],
+            [
+              "shopee-prohibited-products",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Baseline Sentence",
+      "chunker": "SentenceChunker",
+      "parameters": {
+        "max_sentences_per_chunk": 3
+      },
+      "chunk_count": 324,
+      "average_chunk_length": 415.7191358024691,
+      "chunk_level_hits": 2,
+      "provisional_points_without_real_llm": 2,
+      "queries": [
+        {
+          "query_number": 1,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7715851359205497,
+              "doc_id": "shopee-returns-refunds",
+              "chunk_index": 7,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.6585750703415784,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 69,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6499086319162675,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 40,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 2,
+          "chunk_level_hit": false,
+          "relevant_ranks": [],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6676582297657578,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 9,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.6252178148946141,
+              "doc_id": "shopee-prohibited-products",
+              "chunk_index": 0,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.570973388933975,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 74,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 3,
+          "chunk_level_hit": false,
+          "relevant_ranks": [],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7077805341113869,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 40,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.6670417352959975,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 41,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6641055411152377,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 37,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 4,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7935880469123143,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 4,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.5286076903845853,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 5,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.5236965350675379,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 0,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 5,
+          "chunk_level_hit": false,
+          "relevant_ranks": [],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6736588547587082,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 10,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.6685463402605794,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 23,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6623863722604455,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 57,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_number": 2,
+          "without_filter_hit": false,
+          "with_filter_hit": false,
+          "top3_identical": true,
+          "without_filter_top3": [
+            [
+              "shopee-listing-rules",
+              9
+            ],
+            [
+              "shopee-prohibited-products",
+              0
+            ],
+            [
+              "shopee-listing-rules",
+              74
+            ]
+          ],
+          "with_filter_top3": [
+            [
+              "shopee-listing-rules",
+              9
+            ],
+            [
+              "shopee-prohibited-products",
+              0
+            ],
+            [
+              "shopee-listing-rules",
+              74
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Nguyễn Kim Quý — Heading",
+      "chunker": "HeadingChunker",
+      "parameters": {
+        "min_chunk_chars": 60,
+        "max_chunk_chars": 1200
+      },
+      "chunk_count": 225,
+      "average_chunk_length": 611.3466666666667,
+      "chunk_level_hits": 4,
+      "provisional_points_without_real_llm": 4,
+      "queries": [
+        {
+          "query_number": 1,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7838177460220266,
+              "doc_id": "shopee-returns-refunds",
+              "chunk_index": 6,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.6383475434457133,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 30,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.5955318903323243,
+              "doc_id": "shopee-returns-refunds",
+              "chunk_index": 17,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 2,
+          "chunk_level_hit": false,
+          "relevant_ranks": [],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6167634468625093,
+              "doc_id": "shopee-prohibited-products",
+              "chunk_index": 0,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.6067282104745749,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 3,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.570973388933975,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 32,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 3,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            3
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7303762264406849,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 23,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.7154471562545158,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 22,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6776208745838331,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 21,
+              "relevant": true
+            }
+          ]
+        },
+        {
+          "query_number": 4,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.8102491804847435,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 8,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.552692407992638,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 0,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.5365376014430439,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 7,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 5,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6752980261016992,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 47,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.6724279193552062,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 44,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6604309079232903,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 11,
+              "relevant": false
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_number": 2,
+          "without_filter_hit": false,
+          "with_filter_hit": false,
+          "top3_identical": false,
+          "without_filter_top3": [
+            [
+              "shopee-prohibited-products",
+              0
+            ],
+            [
+              "shopee-listing-rules",
+              3
+            ],
+            [
+              "shopee-shipping",
+              3
+            ]
+          ],
+          "with_filter_top3": [
+            [
+              "shopee-prohibited-products",
+              0
+            ],
+            [
+              "shopee-listing-rules",
+              3
+            ],
+            [
+              "shopee-listing-rules",
+              32
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Nguyễn Đăng Tuyên — Recursive",
+      "chunker": "RecursiveChunker",
+      "parameters": {
+        "chunk_size": 500
+      },
+      "chunk_count": 386,
+      "average_chunk_length": 349.28756476683935,
+      "chunk_level_hits": 4,
+      "provisional_points_without_real_llm": 4,
+      "queries": [
+        {
+          "query_number": 1,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.8083504240682406,
+              "doc_id": "shopee-returns-refunds",
+              "chunk_index": 8,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.7151250978228307,
+              "doc_id": "shopee-returns-refunds",
+              "chunk_index": 39,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6919627777104415,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 43,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 2,
+          "chunk_level_hit": false,
+          "relevant_ranks": [],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6197397999414622,
+              "doc_id": "shopee-prohibited-products",
+              "chunk_index": 0,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.5864863245023767,
+              "doc_id": "shopee-prohibited-products",
+              "chunk_index": 27,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.5832651364598224,
+              "doc_id": "shopee-listing-rules",
+              "chunk_index": 48,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 3,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.7174921963315052,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 36,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.6893719715492429,
+              "doc_id": "shopee-shipping",
+              "chunk_index": 37,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.6890957373972364,
+              "doc_id": "shopee-returns-refunds",
+              "chunk_index": 30,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 4,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            1
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.808049012474394,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 9,
+              "relevant": true
+            },
+            {
+              "rank": 2,
+              "score": 0.7024555732258292,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 10,
+              "relevant": false
+            },
+            {
+              "rank": 3,
+              "score": 0.619578958836966,
+              "doc_id": "shopee-payment-methods",
+              "chunk_index": 8,
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "query_number": 5,
+          "chunk_level_hit": true,
+          "relevant_ranks": [
+            2,
+            3
+          ],
+          "top3": [
+            {
+              "rank": 1,
+              "score": 0.6916233390464336,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 95,
+              "relevant": false
+            },
+            {
+              "rank": 2,
+              "score": 0.6797733153753261,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 100,
+              "relevant": true
+            },
+            {
+              "rank": 3,
+              "score": 0.6634058132378692,
+              "doc_id": "shopee-privacy",
+              "chunk_index": 120,
+              "relevant": true
+            }
+          ]
+        }
+      ],
+      "filter_ab": [
+        {
+          "query_number": 2,
+          "without_filter_hit": false,
+          "with_filter_hit": false,
+          "top3_identical": false,
+          "without_filter_top3": [
+            [
+              "shopee-prohibited-products",
+              0
+            ],
+            [
+              "shopee-shipping",
+              4
+            ],
+            [
+              "shopee-prohibited-products",
+              27
+            ]
+          ],
+          "with_filter_top3": [
+            [
+              "shopee-prohibited-products",
+              0
+            ],
+            [
+              "shopee-prohibited-products",
+              27
+            ],
+            [
+              "shopee-listing-rules",
+              48
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
